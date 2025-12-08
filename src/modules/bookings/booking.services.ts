@@ -4,14 +4,14 @@ import dayjs from "dayjs";
 interface BookingPayload {
   customer_id: number;
   vehicle_id: number;
-  rent_start_date: string; // ISO date string
-  rent_end_date: string;   // ISO date string
+  rent_start_date: string; 
+  rent_end_date: string;   
 }
 
 const createBooking = async (payload: BookingPayload) => {
   const { customer_id, vehicle_id, rent_start_date, rent_end_date } = payload;
 
-  // 1️⃣ Validate vehicle exists and availability
+  //  Validate vehicle exists and availability
   const vehicleResult = await pool.query(
     `SELECT * FROM vehicles WHERE id = $1`,
     [vehicle_id]
@@ -26,7 +26,7 @@ const createBooking = async (payload: BookingPayload) => {
     throw new Error("Vehicle is not available");
   }
 
-  // 2️⃣ Validate dates
+  //  Validate dates
   const startDate = new Date(rent_start_date);
   const endDate = new Date(rent_end_date);
 
@@ -34,12 +34,12 @@ const createBooking = async (payload: BookingPayload) => {
     throw new Error("rent_end_date must be after rent_start_date");
   }
 
-  // 3️⃣ Calculate total price
+  //  Calculate total price
   const timeDiff = endDate.getTime() - startDate.getTime();
   const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
   const total_price = Number(vehicle.daily_rent_price) * days;
 
-  // 4️⃣ Insert booking
+  //  Insert booking
   const bookingResult = await pool.query(
     `INSERT INTO bookings (customer_id, vehicle_id, rent_start_date, rent_end_date, total_price, status)
      VALUES ($1, $2, $3, $4, $5, $6)
@@ -47,7 +47,7 @@ const createBooking = async (payload: BookingPayload) => {
     [customer_id, vehicle_id, rent_start_date, rent_end_date, total_price, "active"]
   );
 
-  // 5️⃣ Update vehicle status to booked
+  // Update vehicle status to booked
   await pool.query(
     `UPDATE vehicles SET availability_status = 'booked' WHERE id = $1`,
     [vehicle_id]
