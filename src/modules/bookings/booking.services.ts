@@ -89,7 +89,7 @@ const getCustomerBookings = async (customerId: number) => {
 };
 
 const updateBookingStatusService = async (bookingId: number, loggedUser: any) => {
-  // Fetch booking
+  
   const bookingRes = await pool.query(`SELECT * FROM bookings WHERE id = $1`, [bookingId]);
   if (bookingRes.rows.length === 0) throw new Error("Booking not found");
 

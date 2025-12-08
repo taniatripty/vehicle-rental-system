@@ -22,7 +22,7 @@ const updateUser = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
 
-    // ✅ Runtime check for TypeScript safety
+    // Runtime check for TypeScript safety
     if (!req.user) {
       return res.status(401).json({
         success: false,
@@ -74,7 +74,7 @@ const deleteUser = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
 
-    // 1️⃣ Check if user exists
+    //  Check if user exists
     const users = await userServices.getAllUsers();
     const user = users.find(u => u.id === Number(userId));
     if (!user) {
@@ -84,7 +84,7 @@ const deleteUser = async (req: Request, res: Response) => {
       });
     }
 
-    // 2️⃣ Check active bookings
+    //  Check active bookings
     const hasActive = await userServices.checkActiveBookings(Number(userId));
     if (hasActive) {
       return res.status(400).json({
@@ -93,7 +93,7 @@ const deleteUser = async (req: Request, res: Response) => {
       });
     }
 
-    // 3️⃣ Delete user
+    //  Delete user
     const deletedUser = await userServices.deleteUser(Number(userId));
 
     res.status(200).json({
