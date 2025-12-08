@@ -1,4 +1,4 @@
-// src/modules/vehicles/vehicle.route.ts
+
 import { Router } from "express";
 import { vehicleController } from "./vehicle.controller";
 import auth from "../../middleware/auth";

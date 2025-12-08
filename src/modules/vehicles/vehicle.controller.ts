@@ -138,7 +138,7 @@ const deleteVehicle = async (req: Request, res: Response) => {
   try {
     const { vehicleId } = req.params;
 
-    // 1️⃣ Check if vehicle exists
+    //  Check if vehicle exists
     const vehicle = await vehicleServices.getVehicleById(Number(vehicleId));
     if (!vehicle) {
       return res.status(404).json({
@@ -147,7 +147,7 @@ const deleteVehicle = async (req: Request, res: Response) => {
       });
     }
 
-    // 2️⃣ Check if there are active bookings
+    //  Check if there are active bookings
     const hasActive = await vehicleServices.checkActiveBookings(Number(vehicleId));
     if (hasActive) {
       return res.status(400).json({
@@ -156,7 +156,7 @@ const deleteVehicle = async (req: Request, res: Response) => {
       });
     }
 
-    // 3️⃣ Delete vehicle
+    //  Delete vehicle
     const deletedVehicle = await vehicleServices.deleteVehicle(Number(vehicleId));
 
     res.status(200).json({
